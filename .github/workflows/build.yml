@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: kivy/buildozer:latest
+    env:
+      CI: "true"
     steps:
       - uses: actions/checkout@v4
       - run: buildozer -v android debug
