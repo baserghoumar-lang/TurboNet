@@ -18,7 +18,9 @@ jobs:
         run: |
           mkdir -p ~/.buildozer/android/platform
           ln -s $ANDROID_HOME ~/.buildozer/android/platform/android-sdk
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;34.0.0" "platforms;android-33"
+          ln -s $ANDROID_HOME/cmdline-tools/latest $ANDROID_HOME/tools
+          yes | $ANDROID_HOME/tools/bin/sdkmanager --licenses
+          yes | $ANDROID_HOME/tools/bin/sdkmanager "build-tools;34.0.0" "platforms;android-33"
           sed -i 's/.*android.accept_sdk_license.*/android.accept_sdk_license = True/' buildozer.spec
           buildozer android debug
       - name: Upload APK
