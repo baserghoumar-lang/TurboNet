@@ -22,10 +22,10 @@ jobs:
           yes | $ANDROID_HOME/tools/bin/sdkmanager --licenses
           yes | $ANDROID_HOME/tools/bin/sdkmanager "build-tools;34.0.0" "platforms;android-33"
           sed -i 's/.*android.accept_sdk_license.*/android.accept_sdk_license = True/' buildozer.spec
+          sed -i 's/requirements = python3/requirements = python3==3.11.6,hostpython3==3.11.6/' buildozer.spec
           buildozer android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TurboNet_Pro
           path: bin/*.apk
-
